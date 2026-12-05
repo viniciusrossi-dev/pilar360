@@ -72,7 +72,7 @@ function visual() {
         </div>
       </div>
       <div class="p-visual-barra">
-        <span>Modelo 3D feito a partir do projeto aprovado. Gire o prédio, entre nos pavimentos e veja de dia ou de noite.</span>
+        <span>Modelo 3D feito a partir do projeto aprovado. Gire o prédio, entre nos apartamentos e veja o pôr do sol na fachada.</span>
         <a href="/3d/${p.slug.replace('residencial-', '')}.html" target="_blank" rel="noopener">Abrir em tela cheia</a>
       </div>
     </div></section>`

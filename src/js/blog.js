@@ -101,5 +101,26 @@ document.getElementById('blog-filters').addEventListener('click', (e) => {
 // Load more
 btnLoadMore.addEventListener('click', () => loadPosts(false))
 
+// Instagram: espelho dos posts (tabela instagram_post). Cada cartão leva ao post no Instagram.
+const escHtml = (t = '') => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+async function loadInstagram() {
+  const { data, error } = await supabase
+    .from('instagram_post')
+    .select('titulo, tipo, permalink, imagem_url, publicado_em')
+    .eq('ativo', true)
+    .order('publicado_em', { ascending: false })
+    .limit(8)
+  if (error || !data || !data.length) return
+  document.getElementById('insta-grid').innerHTML = data.map(p => `
+    <a class="insta-card" href="${escHtml(p.permalink)}" target="_blank" rel="noopener" aria-label="${escHtml(p.titulo)}: abrir no Instagram">
+      <img src="${escHtml(p.imagem_url)}" alt="" loading="lazy">
+      ${p.tipo === 'reel' ? '<span class="insta-tipo">Reels</span>' : ''}
+      <span class="insta-ver">Ver no Instagram</span>
+    </a>`).join('')
+  document.getElementById('insta-section').hidden = false
+}
+
 // Init
 loadPosts(true)
+loadInstagram()

@@ -24,6 +24,8 @@ export const FASES = [
 
 // 24 etapas do contrato de execução do Sunset (Anexo III). Uso interno: alimentam as fases.
 // Atualize `pct` (0–100) depois de cada reunião semanal de obra.
+// Feito até agora (% por etapa). Última atualização: medição de 27/11/2026.
+const PCT_SUNSET = { 2: 100 }
 const ETAPAS_SUNSET = [
   [1, 'Locação da obra e canteiro', 3000],
   [2, 'Fundação: estacas e blocos', 9000],
@@ -49,14 +51,14 @@ const ETAPAS_SUNSET = [
   [22, 'Louças, metais e portas', 6000],
   [23, 'Pátio, calçada e ligações', 10000],
   [24, 'Limpeza, vistoria e entrega', 3000],
-].map(([n, nome, peso]) => ({ n, nome, peso, pct: 0 }))
+].map(([n, nome, peso]) => ({ n, nome, peso, pct: PCT_SUNSET[n] || 0 }))
 
 export const PROJETOS = [
   {
     slug: 'residencial-aloha',
     nome: 'Residencial Aloha',
     status: 'pronto',
-    estagio: 'Obra concluída',
+    estagio: 'Pronto, com habite-se',
     chamada: 'Quatro apartamentos, cada um com o seu espaço ao ar livre.',
     resumo: '4 apartamentos de 1 dormitório no Jardim Algarve, em Alvorada. Pátio privativo no térreo, sacada no andar de cima e condomínio enxuto.',
     unidades: 4,
@@ -69,6 +71,7 @@ export const PROJETOS = [
       ['Endereço', 'Rua Pedro Conceição Veigas, 194 · Jardim Algarve · Alvorada/RS'],
       ['Projeto', 'Aprovado pela Prefeitura de Alvorada'],
       ['Responsável técnico', 'Engenheiro civil com ART no CREA-RS'],
+      ['Habite-se', 'Emitido pela Prefeitura de Alvorada em novembro de 2026'],
       ['Área construída', '148,60 m² em 2 pavimentos'],
       ['Unidades', '4 apartamentos de 1 dormitório'],
     ],
@@ -76,10 +79,13 @@ export const PROJETOS = [
     imagem: '/imagens/aloha-dia.jpg',
     imagemTipo: 'Render da fachada',
     galeria: [
+      { src: '/imagens/diario/aloha-fachada-2026-07.jpg', legenda: 'O prédio pronto · foto de julho de 2026' },
       { src: '/imagens/aloha-noite.jpg', legenda: 'Fachada à noite · render' },
       { src: '/imagens/aloha-dia.jpg', legenda: 'Fachada de dia · render' },
     ],
     diario: [
+      // Plano B: o diário publicado vem do Supabase (projeto_update).
+      { data: '2026-11', titulo: 'Habite-se emitido', texto: 'A prefeitura vistoriou o prédio e emitiu a carta de habitação: o Aloha está pronto e liberado para morar. Próximo passo: o registro no cartório, com uma matrícula para cada apartamento.', foto: '/imagens/diario/aloha-fachada-2026-07.jpg' },
       { data: '2026-09', titulo: 'Últimos retoques', texto: 'Revisamos cada apartamento, item por item, para entregar do jeito que a gente gostaria de receber.' },
       { data: '2026-05', titulo: 'Pronto e documentado', texto: 'Obra concluída e habite-se requerido na prefeitura. Junto com as chaves, cada morador recebe o manual do proprietário.' },
       { data: '2026-04', titulo: 'A fachada apareceu', texto: 'Esquadrias, pintura e iluminação: o Aloha ganhou a cara que imaginamos lá no projeto.' },
@@ -94,7 +100,7 @@ export const PROJETOS = [
     status: 'obra',
     estagio: 'Em construção',
     chamada: '13 apartamentos compactos, com sacada nos andares de cima.',
-    resumo: '13 apartamentos de 1 dormitório em 4 pavimentos, no Jardim Algarve, em Alvorada. Projeto aprovado e obra começando.',
+    resumo: '13 apartamentos de 1 dormitório em 4 pavimentos, no Jardim Algarve, em Alvorada. Projeto aprovado e obra em andamento, na fase de fundação.',
     unidades: 13,
     tipologia: '1 dormitório',
     areaUnidade: '30 a 35 m²',
@@ -114,6 +120,9 @@ export const PROJETOS = [
     imagemTipo: 'Render de estudo',
     etapas: ETAPAS_SUNSET,
     diario: [
+      // Plano B: o diário publicado vem do Supabase (projeto_update). Manter esta lista em dia de vez em quando.
+      { data: '2026-12', titulo: 'A fundação apareceu', texto: 'As formas de madeira saíram e as vigas de concreto ficaram à mostra, ligando todos os blocos. Entre elas, as tubulações já estão passando, antes do piso.', foto: '/imagens/diario/2026-12-04-fundacao-sem-formas.jpg' },
+      { data: '2026-11', titulo: 'A obra começou', texto: 'Estacas furadas e concretadas, blocos prontos e as formas das vigas montadas no terreno inteiro. O Sunset saiu do papel.', foto: '/imagens/diario/2026-11-26-formas-vista-geral.jpg' },
       { data: '2026-10', titulo: 'Tudo pronto para começar', texto: 'Projeto aprovado, equipe definida e materiais da fundação a caminho. O Sunset está prestes a sair do papel.' },
       { data: '2025-10', titulo: 'Projeto aprovado', texto: 'A Prefeitura de Alvorada aprovou o Sunset: 13 apartamentos de 1 dormitório, com sacada nos andares de cima.' },
       { data: '2025-05', titulo: 'Terreno preparado', texto: 'Antes do prédio, cuidamos da base: o terreno ganhou um muro de contenção nos fundos para a obra começar com segurança.' },

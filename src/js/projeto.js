@@ -25,6 +25,7 @@ if (!p) {
   ligarSimulador()
   iniciarMovimento()
   irParaOTopo()
+  carregarDiario()
 }
 
 // A página do empreendimento sempre abre no topo. Sem isso, alguns navegadores
@@ -114,22 +115,44 @@ function obra() {
   </div></section>`
 }
 
-function diario() {
-  const d = (p.diario || []).slice().sort((a, b) => b.data.localeCompare(a.data))
+// O diário vem do Supabase (tabela projeto_update). A lista de obras.js é o plano B:
+// aparece na hora e continua valendo se o banco não responder ou não tiver entradas.
+function diarioHtml(entradas) {
+  const d = entradas.slice().sort((a, b) => b.data.localeCompare(a.data))
   if (!d.length) return ''
   return `<section class="bloco" style="padding-top:0"><div class="wrap">
     <div class="bloco-cabeca">
       <h2 class="titulo">Diário do ${esc(p.nome.replace('Residencial ', ''))}</h2>
-      <p class="texto">Novidades do canteiro, da mais recente para a mais antiga. Fotos e vídeos também no nosso Instagram.</p>
+      <p class="texto">Novidades do canteiro, da mais recente para a mais antiga. Fotos e vídeos também no nosso <a href="https://instagram.com/pilar360.construtora" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
     <ol class="diario">${d.map(e => `
       <li>
-        ${e.foto ? `<img src="${e.foto}" alt="" loading="lazy">` : ''}
-        <time datetime="${e.data}">${dataExtenso(e.data)}</time>
+        ${e.foto ? `<img src="${esc(e.foto)}" alt="" loading="lazy">` : ''}
+        <time datetime="${esc(e.data)}">${dataExtenso(e.data.slice(0, 7))}</time>
         <h3>${esc(e.titulo)}</h3>
         <p>${esc(e.texto)}</p>
       </li>`).join('')}</ol>
   </div></section>`
+}
+
+function diario() {
+  return `<div id="diario-area">${diarioHtml(p.diario || [])}</div>`
+}
+
+async function carregarDiario() {
+  try {
+    const { supabase } = await import('./supabase.js')
+    const { data, error } = await supabase
+      .from('projeto_update')
+      .select('titulo, descricao, imagem_url, data, projeto!inner(slug)')
+      .eq('projeto.slug', p.slug)
+      .order('data', { ascending: false })
+    if (error || !data || !data.length) return
+    const area = document.getElementById('diario-area')
+    if (area) area.innerHTML = diarioHtml(data.map(u => ({ data: u.data, titulo: u.titulo, texto: u.descricao || '', foto: u.imagem_url })))
+  } catch (e) {
+    console.warn('Diário: usando a lista local.', e)
+  }
 }
 
 function simulador() {
